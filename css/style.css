@@ -233,7 +233,7 @@ em { color: var(--rosa-500); font-style: italic; }
 .size[aria-pressed="true"] { background: var(--rosa-500); border-color: var(--rosa-500); color: var(--blanco); box-shadow: var(--sombra); }
 
 .menu-section { padding-top: 2.5rem; }
-.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start; }
 @media (min-width: 680px) { .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 1.4rem; } }
 @media (min-width: 1020px) { .menu-grid { grid-template-columns: repeat(4, 1fr); } }
 
@@ -268,9 +268,22 @@ em { color: var(--rosa-500); font-style: italic; }
 .cake__all summary::after { content: " ▾"; color: var(--rosa-500); }
 .cake__all[open] summary::after { content: " ▴"; }
 .cake__all ul { list-style: none; margin: .6rem 0 0; padding: 0; font-size: .85rem; }
-.cake__all li { display: flex; justify-content: space-between; padding: .25rem .6rem; border-radius: 8px; color: var(--cafe-suave); }
-.cake__all li strong { color: var(--cafe); font-weight: 600; }
-.cake__all li.on { background: var(--rosa-100); color: var(--rosa-700); }
+.cake__opt {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: .4rem .6rem; margin: 1px 0; border: 1px solid transparent; border-radius: 8px;
+  background: none; cursor: pointer; font: inherit; color: var(--cafe-suave); text-align: left;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.cake__opt strong { color: var(--cafe); font-weight: 600; }
+.cake__opt:hover { background: var(--rosa-50); border-color: var(--rosa-200); }
+.cake__opt:focus-visible { outline: 2px solid var(--rosa-500); outline-offset: 1px; }
+.cake__opt[aria-pressed="true"] { background: var(--rosa-500); border-color: var(--rosa-500); color: var(--blanco); }
+.cake__opt[aria-pressed="true"] strong { color: var(--blanco); }
+.cake__opt[aria-pressed="true"]::before { content: "✓"; margin-right: .35rem; font-weight: 700; }
+.cake__opt[aria-pressed="true"] span { margin-right: auto; }
+
+.cake__price.flash .cake__amount { animation: destello .6s var(--ease); }
+@keyframes destello { 0% { transform: scale(1); } 40% { transform: scale(1.15); color: var(--rosa-500); } 100% { transform: scale(1); } }
 
 .menu-footer { text-align: center; margin-top: 3.5rem; }
 .menu-footer__title { font-family: var(--font-titulo); font-size: clamp(1.5rem, 3.5vw, 2rem); color: var(--rosa-700); margin-bottom: .2em; }
