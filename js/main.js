@@ -1,50 +1,66 @@
 /* =====================================================
-   CONFIGURACIÓN: edita aquí los datos del negocio
+   COMPORTAMIENTO DEL SITIO
+   Los datos del negocio están en config.js (se carga antes).
    ===================================================== */
-const CONFIG = {
-  // WhatsApp con código de país, solo dígitos (México: 52 + 10 dígitos)
-  whatsapp: "520000000000",
-  mensajeWhatsapp: "Hola, quisiera hacer un pedido en Dulce Antojo Mey.",
 
-  // Dirección y horario (se muestran en la sección Ubicación)
-  direccion: "Pastelería Mey, Yucatán, México",
-  horario: "Lunes a sábado, 9:00 a 19:00<br>Domingo, 9:00 a 14:00",
+/* ---------- WhatsApp ---------- */
 
-  // Coordenadas tomadas del enlace de Google Maps
-  lat: 20.9147422,
-  lng: -89.607185,
-  mapsUrl: "https://maps.app.goo.gl/uUnFCoTNA4AcCcZu7",
+// Saludo según la hora del visitante. Lo usan main.js y menu.js
+function saludo() {
+  const h = new Date().getHours();
+  if (h >= 5 && h < 12) return "Buenos días";
+  if (h >= 12 && h < 19) return "Buenas tardes";
+  return "Buenas noches";
+}
 
-  // Redes sociales: déjalas en "" y el botón no se muestra
-  redes: {
-    instagram: "",
-    facebook: "",
-    tiktok: "",
-  },
-};
+// Un enlace puede traer su propio mensaje en data-wa-text
+document.querySelectorAll("[data-wa]").forEach((a) => {
+  const texto = a.dataset.waText || `${saludo()}, ${CONFIG.mensajeWhatsapp}`;
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
+});
 
-/* ===================================================== */
+/* ---------- Ubicación (solo existe en la portada) ---------- */
 
-// WhatsApp
-const waUrl = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.mensajeWhatsapp)}`;
-document.querySelectorAll("[data-wa]").forEach((a) => (a.href = waUrl));
+if (document.getElementById("direccion")) {
+  document.getElementById("direccion").textContent = CONFIG.direccion;
+  document.getElementById("horario").innerHTML = CONFIG.horario;
+  document.getElementById("mapsLink").href = CONFIG.mapsUrl;
+  document.getElementById("mapa").src =
+    `https://www.google.com/maps?q=${CONFIG.lat},${CONFIG.lng}&z=17&output=embed`;
+}
 
-// Dirección, horario y mapa
-document.getElementById("direccion").textContent = CONFIG.direccion;
-document.getElementById("horario").innerHTML = CONFIG.horario;
-document.getElementById("mapsLink").href = CONFIG.mapsUrl;
-document.getElementById("mapa").src =
-  `https://www.google.com/maps?q=${CONFIG.lat},${CONFIG.lng}&z=17&output=embed`;
+/* ---------- Aviso de reseña (solo en la portada) ---------- */
+// Aparece tras CONFIG.resenaSegundos y se puede cerrar. Si se cierra, no vuelve en esa visita.
 
-// Redes sociales
+const toast = document.getElementById("reviewToast");
+if (toast) {
+  document.getElementById("resenaLink").href = CONFIG.resenaUrl;
+  let cerrado = false;
+  try { cerrado = sessionStorage.getItem("resenaCerrada") === "1"; } catch (e) {}
+  if (!cerrado) {
+    const timer = setTimeout(() => {
+      toast.hidden = false;
+      requestAnimationFrame(() => toast.classList.add("is-visible"));
+    }, CONFIG.resenaSegundos * 1000);
+    document.getElementById("reviewClose").addEventListener("click", () => {
+      clearTimeout(timer);
+      toast.classList.remove("is-visible");
+      try { sessionStorage.setItem("resenaCerrada", "1"); } catch (e) {}
+      setTimeout(() => (toast.hidden = true), 400);
+    });
+  }
+}
+
+/* ---------- Redes sociales ---------- */
 document.querySelectorAll("[data-social]").forEach((a) => {
   const url = CONFIG.redes[a.dataset.social];
   if (url) a.href = url;
   else a.parentElement.classList.add("vacio");
 });
-if (!document.querySelector(".social li:not(.vacio)")) {
-  document.querySelector(".social").hidden = true;
-}
+const social = document.querySelector(".social");
+if (social && !social.querySelector("li:not(.vacio)")) social.hidden = true;
+
+/* ---------- Página en general ---------- */
 
 // Año del pie de página
 document.getElementById("year").textContent = new Date().getFullYear();
