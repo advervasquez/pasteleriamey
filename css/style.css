@@ -291,16 +291,18 @@ em { color: var(--rosa-500); font-style: italic; }
 
 @media (max-width: 860px) { .sizebar { top: 58px; } }
 @media (max-width: 560px) {
-  .sizes { gap: .3rem; }
-  .size { min-width: 0; padding: .4rem .55rem; font-size: .95rem; }
-  .size small { font-size: .65rem; }
+  .sizebar { padding: .45rem 0; border-bottom: 0; }
+  .sizebar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none; background: linear-gradient(rgba(255, 247, 249, .95), rgba(255, 247, 249, 0)); }
+  .sizebar__label { display: none; }
+  .sizes { gap: .35rem; flex-wrap: nowrap; }
+  .size { min-width: 46px; padding: .3rem .2rem .35rem; font-size: 1.05rem; line-height: 1.1; border-radius: 14px; }
+  .size small { display: block; margin: 0; font-size: .6rem; letter-spacing: .03em; }
 }
 @media (max-width: 480px) {
   .cake { padding: 1.1rem .7rem .8rem; border-radius: 20px; }
   .cake h3 { font-size: 1.25rem; }
   .cake__amount { font-size: 2rem; }
   .cake__order { font-size: .78rem; padding: .55rem .4rem; }
-  .sizebar__label { width: 100%; text-align: center; }
 }
 
 /* ---------- Animación de entrada ---------- */
@@ -311,15 +313,17 @@ em { color: var(--rosa-500); font-style: italic; }
 @media (max-width: 860px) {
   .about, .location { grid-template-columns: 1fr; }
   .about__img { aspect-ratio: 4 / 3; }
+  .header.scrolled { background: rgba(255, 247, 249, .96); }
   .header .btn--small { display: none; }
   .burger { display: block; margin-left: auto; }
   .nav {
     position: fixed; inset: 0 0 auto 0; top: 0; padding: 5.5rem 6% 2rem;
     flex-direction: column; gap: 1.2rem; background: var(--rosa-50);
-    box-shadow: var(--sombra); transform: translateY(-100%); transition: transform .45s var(--ease);
+    transform: translateY(-100%); visibility: hidden;
+    transition: transform .45s var(--ease), visibility 0s .45s, box-shadow .3s;
     z-index: -1;
   }
-  .nav.open { transform: translateY(0); }
+  .nav.open { transform: translateY(0); visibility: visible; box-shadow: var(--sombra); transition-delay: 0s; }
   .nav a { font-size: 1.2rem; }
 }
 

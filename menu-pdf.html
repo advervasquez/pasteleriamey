@@ -24,16 +24,20 @@
     .page::before { content: ""; position: absolute; inset: 7mm; border: .3mm solid var(--oro-claro); border-radius: 6mm; pointer-events: none; }
 
     /* Manchas decorativas */
-    .blob { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
-    .blob--a { width: 120mm; height: 120mm; background: var(--rosa-100); top: -40mm; right: -45mm; }
-    .blob--b { width: 90mm; height: 90mm; background: var(--rosa-200); bottom: -35mm; left: -30mm; opacity: .7; }
-    .page > *:not(.blob) { position: relative; }
-    .cover .blob--a, .cover .blob--b { background: #f9d3d9; opacity: .55; }
+    /* Manchas decorativas: degradados del fondo (los círculos con opacidad se recortaban en el PDF) */
+    .blob { display: none; }
+    .page > * { position: relative; }
+    .page { background-image: radial-gradient(circle at 100% 0, #fdeef2 0 60mm, transparent 60.3mm); }
+    .cover { background-image: radial-gradient(circle at 100% 0, #f9d6dc 0 60mm, transparent 60.3mm), radial-gradient(circle at 0 100%, #f9d6dc 0 48mm, transparent 48.3mm) !important; }
+    .fin { background-image: radial-gradient(circle at 100% 0, #fde4ea 0 60mm, transparent 60.3mm), radial-gradient(circle at 0 100%, #fbdbe3 0 48mm, transparent 48.3mm) !important; }
 
     /* Portada */
-    /* El fondo coincide con el del logo (Mey Logo.webp) para que se funda con la hoja */
-    .cover { justify-content: center; align-items: center; text-align: center; background: #fce7e7; padding-top: 0; }
-    .cover img { width: 190mm; margin: -22mm 0 -30mm; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+    /* Logo armado con el ícono transparente + texto, igual a Mey Logo.webp pero sin su fondo texturizado */
+    .cover { justify-content: center; align-items: center; text-align: center; background: #fce8e8; }
+    .marca { display: flex; flex-direction: column; align-items: center; margin-bottom: 12mm; }
+    .marca img { width: 62mm; height: auto; }
+    .marca b { font-family: "Inter", sans-serif; font-weight: 500; font-size: 118px; line-height: .9; letter-spacing: -.02em; color: #6b434a; margin-top: 2mm; }
+    .marca i { font-style: normal; font-family: "Inter", sans-serif; font-size: 22px; letter-spacing: .42em; text-transform: uppercase; margin: 6mm 0 0 .42em; color: #d77d93; }
     .cover .linea { width: 40mm; height: .4mm; background: var(--oro); margin: 6mm auto; }
     .cover h1 { font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: 1; margin: 0; }
     .cover h1 em { color: var(--rosa-500); font-weight: 500; }
@@ -47,9 +51,8 @@
     /* Lista de pasteles */
     .lista { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 5mm; }
     .cake { display: grid; grid-template-columns: 52mm 1fr; gap: 8mm; align-items: center; }
-    .cake__img { position: relative; }
-    .cake__img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6mm 6mm 6mm 1.5mm; box-shadow: 0 2mm 6mm rgba(168,71,95,.25); }
-    .cake__img::after { content: ""; position: absolute; inset: 2mm -2mm -2mm 2mm; border: .3mm solid var(--oro); border-radius: 6mm 6mm 6mm 1.5mm; z-index: -1; }
+    .cake__img { padding: 1.5mm; border: .3mm solid var(--oro-claro); border-radius: 7mm; background: #fff; }
+    .cake__img img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 5.5mm; }
     .cake h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1; margin: 0; }
     .cake .nota { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--rosa-500); margin: 1mm 0 0; }
     .chips { list-style: none; margin: 4mm 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
@@ -80,7 +83,7 @@
     const portada = `
       <section class="page cover">
         <div class="blob blob--a"></div><div class="blob blob--b"></div>
-        <img src="img/Logo/Mey Logo.webp" alt="Pastelería Mey">
+        <div class="marca"><img src="img/logo-mey-icono.png" alt=""><b>Mey</b><i>Pastelería</i></div>
         <div class="linea"></div>
         <h1>Menú de <em>pasteles</em></h1>
         <div class="linea"></div>
