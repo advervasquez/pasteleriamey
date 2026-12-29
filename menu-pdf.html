@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Menú de pasteles | Pastelería Mey</title>
+  <!-- Versión para imprimir/PDF. Los precios salen de js/menu-data.js y el
+       WhatsApp de js/config.js. Para regenerar el PDF: ver README.md -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4; margin: 0; }
+    :root {
+      --rosa-50: #fff7f9; --rosa-100: #fdeaf0; --rosa-200: #f9d3de; --rosa-300: #f4b3c5;
+      --rosa-500: #d9768f; --rosa-700: #a8475f;
+      --oro: #c9a24f; --oro-claro: #ecd9a4;
+      --cafe: #3a2529; --cafe-suave: #7c5b60;
+      --serif: "Cormorant Garamond", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; color: var(--cafe); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Cada página mide exactamente una hoja A4 */
+    .page { position: relative; width: 210mm; height: 297mm; overflow: hidden; break-after: page; padding: 16mm 18mm 18mm; display: flex; flex-direction: column; background: #fff; }
+    .page:last-child { break-after: auto; }
+    .page::before { content: ""; position: absolute; inset: 7mm; border: .3mm solid var(--oro-claro); border-radius: 6mm; pointer-events: none; }
+
+    /* Manchas decorativas */
+    .blob { position: absolute; border-radius: 50%; filter: blur(2px); pointer-events: none; }
+    .blob--a { width: 120mm; height: 120mm; background: var(--rosa-100); top: -40mm; right: -45mm; }
+    .blob--b { width: 90mm; height: 90mm; background: var(--rosa-200); bottom: -35mm; left: -30mm; opacity: .7; }
+    .page > *:not(.blob) { position: relative; }
+    .cover .blob--a, .cover .blob--b { background: #f9d3d9; opacity: .55; }
+
+    /* Portada */
+    /* El fondo coincide con el del logo (Mey Logo.webp) para que se funda con la hoja */
+    .cover { justify-content: center; align-items: center; text-align: center; background: #fce7e7; padding-top: 0; }
+    .cover img { width: 190mm; margin: -22mm 0 -30mm; -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 71%); mask-image: radial-gradient(circle, #000 52%, transparent 71%); }
+    .cover .linea { width: 40mm; height: .4mm; background: var(--oro); margin: 6mm auto; }
+    .cover h1 { font-family: var(--serif); font-weight: 500; font-size: 58px; line-height: 1; margin: 0; }
+    .cover h1 em { color: var(--rosa-500); font-weight: 500; }
+    .cover p { font-size: 13px; letter-spacing: .28em; text-transform: uppercase; color: var(--cafe-suave); margin: 0; }
+
+    /* Encabezado de páginas internas */
+    .top { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 4mm; margin-bottom: 4mm; border-bottom: .3mm solid var(--oro-claro); }
+    .top span { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--rosa-700); }
+    .top small { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--cafe-suave); }
+
+    /* Lista de pasteles */
+    .lista { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 5mm; }
+    .cake { display: grid; grid-template-columns: 52mm 1fr; gap: 8mm; align-items: center; }
+    .cake__img { position: relative; }
+    .cake__img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6mm 6mm 6mm 1.5mm; box-shadow: 0 2mm 6mm rgba(168,71,95,.25); }
+    .cake__img::after { content: ""; position: absolute; inset: 2mm -2mm -2mm 2mm; border: .3mm solid var(--oro); border-radius: 6mm 6mm 6mm 1.5mm; z-index: -1; }
+    .cake h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1; margin: 0; }
+    .cake .nota { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--rosa-500); margin: 1mm 0 0; }
+    .chips { list-style: none; margin: 4mm 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+    .chips li { background: var(--rosa-50); border: .3mm solid var(--rosa-200); border-radius: 3mm; padding: 1.8mm 2mm; text-align: center; line-height: 1.2; }
+    .chips span { display: block; font-size: 8.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--cafe-suave); }
+    .chips strong { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--rosa-700); }
+
+    .pie { margin-top: 4mm; text-align: center; font-size: 10px; letter-spacing: .2em; color: var(--cafe-suave); }
+
+    /* Página final */
+    .fin { justify-content: center; align-items: center; text-align: center; background: var(--rosa-50); }
+    .fin h2 { font-family: var(--serif); font-weight: 500; font-size: 44px; line-height: 1.05; margin: 0 0 4mm; }
+    .fin h2 em { color: var(--rosa-500); }
+    .fin p { font-size: 14px; color: var(--cafe-suave); max-width: 110mm; margin: 0 auto 3mm; line-height: 1.6; }
+    .fin .linea { width: 40mm; height: .4mm; background: var(--oro); margin: 8mm auto; }
+    .fin .wa { display: inline-block; font-family: var(--serif); font-size: 34px; font-weight: 600; color: var(--rosa-700); letter-spacing: .04em; }
+    .fin .gracias { font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--rosa-500); margin-top: 8mm; }
+    .fin img { width: 38mm; margin-top: 10mm; }
+  </style>
+</head>
+<body>
+  <!-- Las páginas se arman con JS al final -->
+  <script src="js/config.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script>
+    const POR_PAGINA = 4; // pasteles por página
+
+    const portada = `
+      <section class="page cover">
+        <div class="blob blob--a"></div><div class="blob blob--b"></div>
+        <img src="img/Logo/Mey Logo.webp" alt="Pastelería Mey">
+        <div class="linea"></div>
+        <h1>Menú de <em>pasteles</em></h1>
+        <div class="linea"></div>
+        <p>Hecho a mano, pensado para celebrar</p>
+      </section>`;
+
+    const tarjeta = (p) => `
+      <article class="cake">
+        <div class="cake__img"><img src="${p.img}" alt=""></div>
+        <div>
+          <h2>${p.nombre}</h2>
+          ${p.nota ? `<p class="nota">${p.nota}</p>` : ""}
+          <ul class="chips">
+            ${p.precios.map(([pz, precio]) => `<li><span>${pz} personas</span><strong>$${precio}</strong></li>`).join("")}
+          </ul>
+        </div>
+      </article>`;
+
+    const paginas = [];
+    for (let i = 0; i < MENU.length; i += POR_PAGINA) paginas.push(MENU.slice(i, i + POR_PAGINA));
+
+    const interiores = paginas.map((grupo, n) => `
+      <section class="page">
+        <div class="blob blob--a" style="opacity:.5"></div>
+        <div class="top"><span>Pastelería Mey</span><small>Menú de pasteles</small></div>
+        <div class="lista">${grupo.map(tarjeta).join("")}</div>
+        <div class="pie">${n + 1} / ${paginas.length} · Precios en pesos mexicanos</div>
+      </section>`).join("");
+
+    const n = CONFIG.whatsapp.replace(/^52/, "");
+    const telefono = `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
+    const final = `
+      <section class="page fin">
+        <div class="blob blob--a"></div><div class="blob blob--b"></div>
+        <h2>Haz tu pedido con <em>anticipación</em></h2>
+        <p>Escríbenos por WhatsApp y cuéntanos para cuántas personas es tu pastel, el sabor que elegiste y la fecha en que lo necesitas.</p>
+        <div class="linea"></div>
+        <span class="wa">WhatsApp ${telefono}</span>
+        <div class="gracias">¡Gracias por tu preferencia!</div>
+        <img src="img/logo-mey-icono.png" alt="">
+      </section>`;
+
+    document.body.insertAdjacentHTML("afterbegin", portada + interiores + final);
+  </script>
+</body>
+</html>
