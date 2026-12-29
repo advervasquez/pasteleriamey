@@ -42,7 +42,7 @@ dulce-antojo-mey/
 ## Menú de pasteles (`menu.html`)
 
 - Barra fija para elegir "¿Para cuántas personas?" (5, 10, 20, 30, 40, 50). Todos los pasteles muestran su precio para ese tamaño.
-- Cada tarjeta tiene un botón que abre WhatsApp con el pedido escrito, y un desplegable con todos los tamaños.
+- Cada tarjeta tiene un botón que abre WhatsApp con el pedido escrito, y un desplegable "Elegir otro tamaño" donde se puede seleccionar cualquier tamaño de ese pastel. Al elegirlo cambian el precio y el mensaje de WhatsApp. La barra superior reinicia lo elegido en todas las tarjetas.
 - Precios, notas y tamaños se editan en `js/menu-data.js` (lista `MENU`). El PDF (`menu-pasteleria-mey.pdf`) se regenera con `menu-pdf.html`; ver README.
 - Las fotos son recortes de `img/Menu de pasteles.jpeg` (en `img/menu/`). Pendiente reemplazarlas por las originales con el mismo nombre.
 - Nombre del negocio: **Pastelería Mey**. La carpeta del proyecto aún se llama `dulce-antojo-mey`.
