@@ -9,8 +9,13 @@ Sitio estático (HTML, CSS y JS puros, sin build).
 | WhatsApp, mensaje, dirección, horario, mapa, reseña, redes | `js/config.js` |
 | Pasteles, precios y notas (sitio y PDF) | `js/menu-data.js` |
 | Fotos del menú | `img/menu/` (mismo nombre de archivo) |
+| Fotos de la portada | `img/inicio/` |
+| Carrusel de Nosotros | fotos en `img/nosotros/`, lista en `fotosNosotros` de `js/config.js` |
+| Favicon y logo | `img/marca/` |
 | Textos de la portada | `index.html` |
 | Colores y tipografías | variables `:root` al inicio de `css/style.css` |
+
+La carpeta `recursos/` guarda originales (logos, imagen completa del menú, SVG de relleno anteriores). El sitio no la usa.
 
 ## Regenerar el PDF del menú
 

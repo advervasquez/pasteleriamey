@@ -22,7 +22,11 @@ dulce-antojo-mey/
 ├── js/main.js        # comportamiento del sitio
 ├── js/menu-data.js   # lista MENU (precios)
 ├── js/menu.js        # tarjetas y selector del menú
-├── img/              # imágenes de relleno en SVG
+├── img/inicio/       # fotos y SVG de la portada
+├── img/nosotros/     # fotos del carrusel de Nosotros
+├── img/menu/         # fotos de cada pastel del menú
+├── img/marca/        # favicon e ícono del logo
+├── recursos/         # originales y archivos que el sitio no usa
 ├── README.md
 └── AVANCES.md
 ```
@@ -44,7 +48,7 @@ dulce-antojo-mey/
 - Barra fija para elegir "¿Para cuántas personas?" (5, 10, 20, 30, 40, 50). Todos los pasteles muestran su precio para ese tamaño.
 - Cada tarjeta tiene un botón que abre WhatsApp con el pedido escrito, y un desplegable "Elegir otro tamaño" donde se puede seleccionar cualquier tamaño de ese pastel. Al elegirlo cambian el precio y el mensaje de WhatsApp. La barra superior reinicia lo elegido en todas las tarjetas.
 - Precios, notas y tamaños se editan en `js/menu-data.js` (lista `MENU`). El PDF (`menu-pasteleria-mey.pdf`) se regenera con `menu-pdf.html`; ver README.
-- Las fotos son recortes de `img/Menu de pasteles.jpeg` (en `img/menu/`). Pendiente reemplazarlas por las originales con el mismo nombre.
+- Las fotos son recortes de `recursos/menu-de-pasteles.jpeg` (en `img/menu/`). Pendiente reemplazarlas por las originales con el mismo nombre.
 - Nombre del negocio: **Pastelería Mey**. La carpeta del proyecto aún se llama `dulce-antojo-mey`.
 
 ## Animaciones y accesibilidad
@@ -70,7 +74,6 @@ Todo está en `js/config.js`:
 
 ## Pendientes
 
-- Reemplazar las imágenes de relleno (`img/*.svg`) por fotos reales y actualizar las rutas en `index.html`.
 - Dar la dirección completa (calle y número). El WhatsApp y el horario ya están.
 - Agregar las redes sociales cuando estén disponibles.
 - Revisar y ajustar textos y diseño con la versión en local.

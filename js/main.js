@@ -25,8 +25,87 @@ if (document.getElementById("direccion")) {
   document.getElementById("direccion").textContent = CONFIG.direccion;
   document.getElementById("horario").innerHTML = CONFIG.horario;
   document.getElementById("mapsLink").href = CONFIG.mapsUrl;
-  document.getElementById("mapa").src =
-    `https://www.google.com/maps?q=${CONFIG.lat},${CONFIG.lng}&z=17&output=embed`;
+
+  // El mapa y la dirección solo se muestran (y el mapa solo se carga) si el usuario lo pide.
+  const verBtn = document.getElementById("verUbicacion");
+  const detalle = document.getElementById("ubicacionDetalle");
+  const dirItem = document.getElementById("direccionItem");
+  const mapsLink = document.getElementById("mapsLink");
+  verBtn.addEventListener("click", () => {
+    const abrir = detalle.hidden;
+    detalle.hidden = !abrir;
+    dirItem.hidden = !abrir;
+    mapsLink.hidden = !abrir;
+    verBtn.setAttribute("aria-expanded", String(abrir));
+    verBtn.textContent = abrir ? "Ocultar ubicación" : "Ver ubicación";
+    const mapa = document.getElementById("mapa");
+    if (abrir && !mapa.src) {
+      mapa.src = `https://www.google.com/maps?q=${CONFIG.lat},${CONFIG.lng}&z=17&output=embed`;
+    }
+    document.querySelector(".location").classList.toggle("location--open", abrir);
+  });
+}
+
+/* ---------- Carrusel de Nosotros (solo en la portada) ---------- */
+// Las fotos se definen en CONFIG.fotosNosotros. Se desliza con el dedo, flechas, puntos o teclado.
+
+const carrusel = document.getElementById("carruselNosotros");
+if (carrusel && CONFIG.fotosNosotros && CONFIG.fotosNosotros.length > 1) {
+  const track = carrusel.querySelector(".carousel__track");
+  const prev = carrusel.querySelector(".carousel__btn--prev");
+  const next = carrusel.querySelector(".carousel__btn--next");
+  const dotsBox = carrusel.querySelector(".carousel__dots");
+  const fotos = CONFIG.fotosNosotros;
+
+  track.innerHTML = "";
+  fotos.forEach((f, i) => {
+    const img = document.createElement("img");
+    img.src = f.src;
+    img.alt = f.alt || "";
+    img.loading = i === 0 ? "eager" : "lazy";
+    track.appendChild(img);
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel__dot";
+    dot.setAttribute("aria-label", `Ver foto ${i + 1} de ${fotos.length}`);
+    dot.addEventListener("click", () => ir(i));
+    dotsBox.appendChild(dot);
+  });
+  prev.hidden = next.hidden = dotsBox.hidden = false;
+  const dots = [...dotsBox.children];
+
+  const actual = () => (track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0);
+  const ir = (i) => {
+    const n = (i + fotos.length) % fotos.length;
+    track.scrollTo({ left: n * track.clientWidth, behavior: "smooth" });
+  };
+  const marcar = () => {
+    const i = actual();
+    dots.forEach((d, j) => d.setAttribute("aria-current", j === i ? "true" : "false"));
+  };
+  marcar();
+  track.addEventListener("scroll", () => requestAnimationFrame(marcar), { passive: true });
+  prev.addEventListener("click", () => ir(actual() - 1));
+  next.addEventListener("click", () => ir(actual() + 1));
+  track.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); ir(actual() - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); ir(actual() + 1); }
+  });
+
+  // Avance automático: se pausa con el cursor encima, al tocarlo o si la pestaña no está visible
+  const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (CONFIG.carruselSegundos > 0 && !quieto) {
+    let pausa = false;
+    const pausar = (v) => () => (pausa = v);
+    carrusel.addEventListener("mouseenter", pausar(true));
+    carrusel.addEventListener("mouseleave", pausar(false));
+    carrusel.addEventListener("focusin", pausar(true));
+    carrusel.addEventListener("focusout", pausar(false));
+    carrusel.addEventListener("touchstart", pausar(true), { passive: true });
+    setInterval(() => {
+      if (!pausa && !document.hidden) ir(actual() + 1);
+    }, CONFIG.carruselSegundos * 1000);
+  }
 }
 
 /* ---------- Aviso de reseña (solo en la portada) ---------- */
