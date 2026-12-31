@@ -32,7 +32,7 @@
     .fin { background-image: radial-gradient(circle at 100% 0, #fde4ea 0 60mm, transparent 60.3mm), radial-gradient(circle at 0 100%, #fbdbe3 0 48mm, transparent 48.3mm) !important; }
 
     /* Portada */
-    /* Logo armado con el ícono transparente + texto, igual a Mey Logo.webp pero sin su fondo texturizado */
+    /* Logo armado con el ícono transparente + texto, igual a recursos/logos/mey-logo.webp pero sin su fondo texturizado */
     .cover { justify-content: center; align-items: center; text-align: center; background: #fce8e8; }
     .marca { display: flex; flex-direction: column; align-items: center; margin-bottom: 12mm; }
     .marca img { width: 62mm; height: auto; }
@@ -83,7 +83,7 @@
     const portada = `
       <section class="page cover">
         <div class="blob blob--a"></div><div class="blob blob--b"></div>
-        <div class="marca"><img src="img/logo-mey-icono.png" alt=""><b>Mey</b><i>Pastelería</i></div>
+        <div class="marca"><img src="img/marca/logo-mey-icono.png" alt=""><b>Mey</b><i>Pastelería</i></div>
         <div class="linea"></div>
         <h1>Menú de <em>pasteles</em></h1>
         <div class="linea"></div>
@@ -123,7 +123,7 @@
         <div class="linea"></div>
         <span class="wa">WhatsApp ${telefono}</span>
         <div class="gracias">¡Gracias por tu preferencia!</div>
-        <img src="img/logo-mey-icono.png" alt="">
+        <img src="img/marca/logo-mey-icono.png" alt="">
       </section>`;
 
     document.body.insertAdjacentHTML("afterbegin", portada + interiores + final);

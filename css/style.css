@@ -128,6 +128,32 @@ em { color: var(--rosa-500); font-style: italic; }
 .about__img { border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 4 / 5; }
 .about__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .about__img:hover img { transform: scale(1.05); }
+/* Carrusel (sección Nosotros) */
+.carousel { position: relative; }
+.carousel__track {
+  display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track img { flex: 0 0 100%; scroll-snap-align: start; }
+.carousel:hover .carousel__track img { transform: none; }
+.carousel__track:focus-visible { outline: 3px solid var(--rosa-500); outline-offset: -3px; }
+.carousel__btn {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .85); color: var(--rosa-700);
+  font-size: 1.6rem; line-height: 1; cursor: pointer; box-shadow: var(--sombra);
+  display: grid; place-items: center; transition: background .3s var(--ease), opacity .3s var(--ease);
+}
+.carousel__btn:hover { background: #fff; }
+.carousel__btn--prev { left: 12px; }
+.carousel__btn--next { right: 12px; }
+.carousel__dots { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; gap: 8px; }
+.carousel__dot {
+  width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .6); cursor: pointer; transition: background .3s var(--ease), transform .3s var(--ease);
+}
+.carousel__dot[aria-current="true"] { background: #fff; transform: scale(1.3); }
+.carousel [hidden] { display: none; }
 
 /* Productos */
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -148,7 +174,9 @@ em { color: var(--rosa-500); font-style: italic; }
 .note { text-align: center; margin-top: 2.5rem; font-style: italic; }
 
 /* Ubicación */
-.location { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.location { display: grid; grid-template-columns: 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.location--open { grid-template-columns: 1fr 1.3fr; }
+.location [hidden] { display: none; }
 .info { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: 1.2rem; }
 .info strong { display: block; font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--rosa-500); }
 .info small { display: block; margin-top: .25rem; font-size: .85rem; line-height: 1.5; color: var(--cafe-suave); }
