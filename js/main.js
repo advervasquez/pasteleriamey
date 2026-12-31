@@ -92,18 +92,27 @@ if (carrusel && CONFIG.fotosNosotros && CONFIG.fotosNosotros.length > 1) {
     if (e.key === "ArrowRight") { e.preventDefault(); ir(actual() + 1); }
   });
 
-  // Avance automático: se pausa con el cursor encima, al tocarlo o si la pestaña no está visible
+  // Avance automático. Se pausa:
+  // - con el cursor encima (solo mouse; en celular un toque no cuenta como "encima")
+  // - mientras se usa con teclado
+  // - mientras se toca, y unos segundos después de soltarlo
+  // - si la pestaña no está visible
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (CONFIG.carruselSegundos > 0 && !quieto) {
-    let pausa = false;
-    const pausar = (v) => () => (pausa = v);
-    carrusel.addEventListener("mouseenter", pausar(true));
-    carrusel.addEventListener("mouseleave", pausar(false));
-    carrusel.addEventListener("focusin", pausar(true));
-    carrusel.addEventListener("focusout", pausar(false));
-    carrusel.addEventListener("touchstart", pausar(true), { passive: true });
+    let hover = false;
+    let teclado = false;
+    let tocandoHasta = 0;
+    carrusel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    carrusel.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hover = false; });
+    carrusel.addEventListener("focusin", (e) => { teclado = e.target.matches(":focus-visible"); });
+    carrusel.addEventListener("focusout", () => { teclado = false; });
+    carrusel.addEventListener("touchstart", () => { tocandoHasta = Infinity; }, { passive: true });
+    const soltar = () => { tocandoHasta = Date.now() + CONFIG.carruselSegundos * 1000; };
+    carrusel.addEventListener("touchend", soltar, { passive: true });
+    carrusel.addEventListener("touchcancel", soltar, { passive: true });
     setInterval(() => {
-      if (!pausa && !document.hidden) ir(actual() + 1);
+      if (hover || teclado || Date.now() < tocandoHasta || document.hidden) return;
+      ir(actual() + 1);
     }, CONFIG.carruselSegundos * 1000);
   }
 }
