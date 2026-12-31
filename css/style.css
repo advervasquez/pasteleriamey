@@ -340,7 +340,7 @@ em { color: var(--rosa-500); font-style: italic; }
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .about, .location { grid-template-columns: 1fr; }
-  .about__img { aspect-ratio: 4 / 3; }
+  /* En móvil se conserva el formato vertical 4:5 de las fotos del carrusel para que no se recorten */
   .header.scrolled { background: rgba(255, 247, 249, .96); }
   .header .btn--small { display: none; }
   .burger { display: block; margin-left: auto; }
